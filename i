@@ -168,8 +168,13 @@ aur_install() {
 ensure_prereqs() {
     info "Installing prerequisites"
     sudo -v
+    local wayland_pkgs=(qt5-wayland qt6-wayland xdg-desktop-portal xdg-desktop-portal-gtk)
+    if command -v hyprctl >/dev/null 2>&1; then
+        wayland_pkgs+=(xdg-desktop-portal-hyprland)
+    fi
     sudo pacman -Syu --needed --noconfirm --disable-download-timeout \
         base-devel git curl jq unzip fuse2 xdg-utils desktop-file-utils gum flatpak \
+        "${wayland_pkgs[@]}" \
         || die "prerequisite installation failed"
 
     if ! aur_helper >/dev/null; then

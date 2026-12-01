@@ -64,9 +64,9 @@
 <span class="branch">├──</span> <span class="dir">hypr/</span>       <span class="note">Hyprland in Lua</span>
 <span class="branch">├──</span> <span class="dir">installer/</span>  <span class="note">arch-apps</span>
 <span class="branch">├──</span> <span class="dir">kitty/</span>      <span class="note">terminal</span>
-<span class="branch">├──</span> <span class="dir">packages/</span>   <span class="note">90 pacman + 8 AUR</span>
+<span class="branch">├──</span> <span class="dir">packages/</span>   <span class="note">93 pacman + 8 AUR</span>
 <span class="branch">├──</span> <span class="dir">rofi/</span>       <span class="note">launcher</span>
-<span class="branch">├──</span> <span class="dir">scripts/</span>    <span class="note">26 helpers</span>
+<span class="branch">├──</span> <span class="dir">scripts/</span>    <span class="note">27 helpers</span>
 <span class="branch">├──</span> <span class="dir">swaync/</span>     <span class="note">notifications</span>
 <span class="branch">├──</span> <span class="dir">system/</span>     <span class="note">TLP, udev, Limine</span>
 <span class="branch">├──</span> <span class="dir">waybar/</span>     <span class="note">the bar</span>
@@ -94,7 +94,7 @@
                         <div><dt>Memory</dt><dd>8 GiB</dd></div>
                         <div><dt>Editor</dt><dd>VS Code</dd></div>
                         <div><dt>Browser</dt><dd>Firefox</dd></div>
-                        <div><dt>Packages</dt><dd>98, 8 from the AUR</dd></div>
+                        <div><dt>Packages</dt><dd>101, 8 from the AUR</dd></div>
                         <div><dt>Theme</dt><dd class="accent">Monokai Pro</dd></div>
                     </dl>
                 </div>
@@ -136,8 +136,8 @@
 
             <article class="card">
                 <p class="card-path">scripts/</p>
-                <h3>26 small helpers</h3>
-                <p>Screenshots, night light, clipboard, game mode, volume, brightness and a keybind cheat sheet. Waypaper handles wallpapers. They are wired to keybinds, Waybar and udev.</p>
+                <h3>27 small helpers</h3>
+                <p>Screenshots, night light, clipboard, game mode, volume, brightness and a keybind cheat sheet. Waypaper handles wallpapers and hypr-settings covers mouse and touchpad input. They are wired to keybinds, Waybar and udev.</p>
                 <ul class="tags"><li>bash</li><li>rofi</li><li>hyprctl</li></ul>
             </article>
 
@@ -151,7 +151,7 @@
             <article class="card">
                 <p class="card-path">system/ packages/</p>
                 <h3>The machine underneath</h3>
-                <p>TLP is the only power manager. AC and battery udev rules swap the profile. Limine, logind, Polkit and fingerprint PAM live here too. 90 official packages, 8 AUR.</p>
+                <p>TLP is the only power manager. AC and battery udev rules swap the profile. Limine, logind, Polkit and fingerprint PAM live here too. 93 official packages, 8 AUR.</p>
                 <ul class="tags"><li>TLP</li><li>udev</li><li>Limine</li></ul>
             </article>
         </div>
@@ -214,6 +214,7 @@
                 <div class="key-row"><span class="k">SUPER + N</span><span class="d">night light</span></div>
                 <div class="key-row"><span class="k">SUPER + SHIFT + G</span><span class="d">game mode</span></div>
                 <div class="key-row"><span class="k">SUPER + ALT + W</span><span class="d">Waypaper</span></div>
+                <div class="key-row"><span class="k">SUPER + ALT + S</span><span class="d">Hyprland settings</span></div>
                 <div class="key-row"><span class="k">SUPER + ALT + R</span><span class="d">reload Waybar</span></div>
                 <div class="key-row"><span class="k">SUPER + SHIFT + N</span><span class="d">notification panel</span></div>
                 <div class="key-row"><span class="k">Print</span><span class="d">screenshot full</span></div>
@@ -233,7 +234,7 @@
 
         <div class="split">
             <div>
-                <p class="body-copy">One command on a clean install, then pick what you actually want. gum handles the list: <b>x</b> toggles, <b>enter</b> confirms, <b>ctrl+a</b> selects all. Apps already installed for the chosen method are skipped.</p>
+                <p class="body-copy">One command on a clean install, then pick what you actually want. gum handles the list: <b>x</b> toggles, <b>enter</b> confirms, <b>ctrl+a</b> selects all. Apps already installed for the chosen method are skipped. The bootstrap also installs the Wayland portal stack and Qt Wayland.</p>
 
                 <pre class="cmd"><span class="c-green">sudo</span> pacman -Syu --noconfirm curl \
     &amp;&amp; <span class="c-green">curl</span> -fsSL \
@@ -244,7 +245,7 @@
                 <p class="flag-note"><code>--list</code> prints the catalog, <code>--dry-run</code> prints the commands, <code>--catalog</code> reads a TSV, <code>--yes</code> skips the final prompt.</p>
 
                 <ul class="chips">
-                    <li>Browsers 4</li><li>Communication 7</li><li>Development 12</li><li>Media 9</li><li>Office 6</li><li>Utilities 12</li><li>Gaming 6</li><li>Network 5</li><li>Virtualization 4</li>
+                    <li>Browsers 4</li><li>Communication 7</li><li>Development 12</li><li>Media 9</li><li>Office 6</li><li>Utilities 13</li><li>Gaming 6</li><li>Network 5</li><li>Virtualization 4</li>
                 </ul>
             </div>
 
@@ -287,7 +288,7 @@
             </div>
         </header>
 
-        <p class="fine-print">No wallpaper images are shipped. Hyprland starts on the solid theme colour and Waypaper manages your own images. For the 2017 5K iMac (iMac18,3), <code>~/dotfiles/installer/make-usb.sh</code> builds a CachyOS or Arch USB with the user configs and the iMac setup baked in.</p>
+        <p class="fine-print">No wallpaper images are shipped. Hyprland starts on the solid theme colour and Waypaper manages your own images. For the 2017 5K iMac (iMac18,3), <code>~/dotfiles/installer/make-usb.sh</code> builds a CachyOS or Arch USB with the user configs and the iMac setup baked in. The picker also installs the Wayland portal stack and Qt Wayland; the dotfiles provide the Electron and Chrome/VS Code flags.</p>
 
         <div class="steps">
             <article class="step">
@@ -308,7 +309,7 @@
                 <pre class="cmd"><span class="c-green">sudo</span> ~/dotfiles/system/install-system.sh</pre>
                 <p>Run after step one, as root. The script is written for this ThinkPad, so read it before using it on different hardware.</p>
                 <ul class="step-list">
-                    <li>Installs the 90 official packages and the 8 AUR packages, building paru first if it is missing.</li>
+                    <li>Installs the 93 official packages and the 8 AUR packages, building paru first if it is missing.</li>
                     <li>Writes TLP, udev, logind, NetworkManager, modprobe and Limine files, then rebuilds the initramfs for both kernels.</li>
                     <li>Creates the Limine UEFI entry, enables TLP, NetworkManager, iwd, Bluetooth and fstrim, masks power-profiles-daemon and sets fish as the login shell.</li>
                     <li>Configures fingerprint PAM when the sensor is supported. Password auth is never removed.</li>

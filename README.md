@@ -54,6 +54,10 @@ docker|Development|Docker|Containers and compose|official:docker+docker-compose+
 
 Keep `|` out of names and descriptions, and keep descriptions short.
 
+## Wayland
+
+The bootstrap installs `xdg-desktop-portal`, the GTK portal, the Hyprland portal when Hyprland is present, and Qt 5/6 Wayland. The dotfiles supply the session flags (`QT_QPA_PLATFORM`, `GDK_BACKEND`, `MOZ_ENABLE_WAYLAND`, `ELECTRON_OZONE_PLATFORM_HINT`); Chrome and VS Code flags live in `chrome-flags.conf` and `code-flags.conf`. Flatpak and AppImage apps use the portal stack.
+
 ## Notes
 
 - Steam in the official repositories needs the `multilib` repository enabled. Pick the Flatpak method instead, or enable `multilib` in `/etc/pacman.conf`.
