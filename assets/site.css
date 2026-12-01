@@ -28,7 +28,11 @@ html {
 
 body {
     margin: 0;
-    background: var(--base) url("wallpaper.png") center / cover fixed no-repeat;
+    background:
+        radial-gradient(circle at 15% 0%, rgba(255, 216, 102, 0.06), transparent 35%),
+        radial-gradient(circle at 85% 5%, rgba(120, 220, 232, 0.05), transparent 30%),
+        var(--base);
+    background-attachment: fixed;
     color: var(--fg);
     font-family: var(--mono);
     font-size: 16px;
