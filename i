@@ -25,6 +25,7 @@ Install methods:
   official         pacman
   aur              paru or yay
   flatpak          Flathub, installed per-user
+  npm              npm global package, installed under ~/.local
   appimage         downloads to ~/Applications
 
 One-liner:
@@ -85,6 +86,7 @@ rust|Development|Rust|Rust toolchain via rustup|official:rustup
 python|Development|Python|Python and pip|official:python+python-pip
 java|Development|Java|OpenJDK development kit|official:jdk-openjdk
 dotnet|Development|.NET|.NET SDK|official:dotnet-sdk
+opencode|Development|OpenCode|Terminal coding agent|npm:opencode-ai
 vlc|Media|VLC|Video and audio player|official:vlc;flatpak:org.videolan.VLC
 mpv|Media|mpv|Minimal video player|official:mpv
 obs|Media|OBS Studio|Screen recording and streaming|official:obs-studio;flatpak:com.obsproject.Studio
@@ -105,6 +107,7 @@ cli-tools|Utilities|CLI power tools|ripgrep, fd, fzf, bat, eza, zoxide, jq|offic
 yazi|Utilities|Yazi|Terminal file manager|official:yazi
 thunar|Utilities|Thunar|Lightweight file manager|official:thunar
 7zip|Utilities|7-Zip|Archive manager|official:7zip
+octopi|Utilities|Octopi|Qt GUI for pacman and AUR|aur:octopi
 gparted|Utilities|GParted|Partition editor|official:gparted
 timeshift|Utilities|Timeshift|System snapshots and restore|official:timeshift
 flatseal|Utilities|Flatseal|Flatpak permission manager|flatpak:com.github.tchx84.Flatseal
@@ -256,6 +259,9 @@ is_installed() {
         flatpak)
             flatpak list --user --app --columns=application 2>/dev/null | grep -qx "$target"
             ;;
+        npm)
+            command -v opencode >/dev/null 2>&1
+            ;;
         appimage)
             [[ -x $HOME/Applications/${target##*/} ]]
             ;;
@@ -269,6 +275,7 @@ method_label() {
         official) printf 'Official repo (pacman) - %s|%s' "$target" "$method" ;;
         aur) printf 'AUR (paru/yay) - %s|%s' "$target" "$method" ;;
         flatpak) printf 'Flatpak (Flathub) - %s|%s' "$target" "$method" ;;
+        npm) printf 'npm - %s|%s' "$target" "$method" ;;
         appimage) printf 'AppImage - %s|%s' "$target" "$method" ;;
         *) printf '%s|%s' "$method" "$method" ;;
     esac
@@ -401,6 +408,7 @@ if ((DRY_RUN)); then
             official) printf '  [dry-run] sudo pacman -S --needed --noconfirm %s\n' "${target//+/ }" ;;
             aur) printf '  [dry-run] paru -S --needed --noconfirm %s\n' "${target//+/ }" ;;
             flatpak) printf '  [dry-run] flatpak install --user -y --noninteractive flathub %s\n' "$target" ;;
+            npm) printf '  [dry-run] npm install -g --prefix ~/.local --no-fund --no-audit %s\n' "$target" ;;
             appimage) printf '  [dry-run] curl -fL %s -o ~/Applications/%s\n' "$target" "${target##*/}" ;;
         esac
     done
@@ -448,6 +456,21 @@ for id in "${install_order[@]}"; do
         flatpak)
             info "Installing $name (Flatpak)"
             if flatpak install --user -y --noninteractive flathub "$target"; then
+                ok=$((ok + 1))
+            else
+                fail=$((fail + 1))
+                failed+=("$name")
+            fi
+            ;;
+        npm)
+            if ! command -v npm >/dev/null 2>&1; then
+                warn "npm is not installed for $name"
+                fail=$((fail + 1))
+                failed+=("$name")
+                continue
+            fi
+            info "Installing $name (npm)"
+            if npm install -g --prefix "$HOME/.local" --no-fund --no-audit "$target"; then
                 ok=$((ok + 1))
             else
                 fail=$((fail + 1))

@@ -23,6 +23,7 @@ Apps are grouped by type. Each one has a short description and one or more insta
 - `official` uses `pacman`
 - `aur` uses `paru` or `yay`
 - `flatpak` installs per-user from Flathub
+- `npm` installs globally under `~/.local`
 - `appimage` downloads into `~/Applications`
 
 Apps that are already installed for the chosen method are skipped. A failure is reported at the end and the rest continue.
