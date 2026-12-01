@@ -613,8 +613,7 @@ kbd {
 }
 
 /* Picker */
-.split,
-.install {
+.split {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
     gap: 8px;
@@ -731,92 +730,71 @@ kbd {
 }
 
 /* Install */
-.methods {
+.steps {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
-    margin-top: 28px;
+    margin-top: 16px;
 }
 
-.method {
+.step {
     min-width: 0;
-    padding: 16px 18px;
+    padding: 18px;
     background: rgba(34, 31, 34, 0.74);
     border: 1px solid var(--surface);
     border-radius: var(--radius);
 }
 
-.method h3 {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--fg);
-    font-size: 13.5px;
-    font-weight: 700;
-}
-
-.method h3 span:last-child {
-    margin-left: auto;
-    color: var(--note);
+.step-label {
+    margin-bottom: 10px;
+    color: var(--cyan);
     font-size: 10px;
-    font-weight: 500;
-    white-space: nowrap;
+    letter-spacing: 0.12em;
 }
 
-.method-dot {
-    flex: none;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
+.step h3 {
+    color: var(--fg);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
 }
 
-.method-dot.official {
-    background: var(--green);
-}
-
-.method-dot.aur {
-    background: var(--yellow);
-}
-
-.method-dot.flatpak {
-    background: var(--cyan);
-}
-
-.method-dot.appimage {
-    background: var(--purple);
-}
-
-.method-dot.npm {
-    background: var(--pink);
-}
-
-.method .cmd {
-    margin-top: 12px;
+.step .cmd {
+    margin-top: 14px;
     font-size: 11.5px;
-    white-space: pre-wrap;
 }
 
-.method p {
+.step p {
     margin-top: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.step-list {
+    display: grid;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.step-list li {
+    position: relative;
+    padding-left: 16px;
     color: var(--note);
     font-size: 11.5px;
     line-height: 1.65;
 }
 
-.method p code {
+.step-list li::before {
+    content: "·";
+    position: absolute;
+    left: 2px;
+    color: var(--yellow);
+    font-weight: 700;
+}
+
+.step-list code {
     color: var(--cyan);
-}
-
-.method.wide {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    gap: 24px;
-    align-items: center;
-}
-
-.method.wide p {
-    margin-top: 0;
 }
 
 .fine-print {
@@ -843,14 +821,6 @@ kbd {
     text-transform: uppercase;
 }
 
-.subhead + .install {
-    margin-top: 16px;
-}
-
-.install .cmd {
-    margin-top: 0;
-}
-
 .notes {
     display: grid;
     gap: 10px;
@@ -874,6 +844,12 @@ kbd {
 
 .notes code {
     color: var(--cyan);
+}
+
+.notes a {
+    color: var(--yellow);
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }
 
 /* Footer */
@@ -987,15 +963,9 @@ kbd {
 
     .cards,
     .keys,
-    .methods,
-    .split,
-    .install {
+    .steps,
+    .split {
         grid-template-columns: minmax(0, 1fr);
-    }
-
-    .method.wide {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 10px;
     }
 
     .term,

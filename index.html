@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>leon's Arch: Hyprland, Waybar and Monokai Pro</title>
+<title>ibi-bit's Arch: Hyprland, Waybar and Monokai Pro</title>
 <meta name="description" content="Arch Linux on a ThinkPad T14 Gen 2. Hyprland written in Lua, a 32px Waybar, kitty, fish and one Monokai Pro palette. Keybinds, config and the arch-apps picker.">
 <meta name="theme-color" content="#221F22">
-<meta property="og:title" content="leon's Arch: Hyprland, Waybar and Monokai Pro">
+<meta property="og:title" content="ibi-bit's Arch: Hyprland, Waybar and Monokai Pro">
 <meta property="og:description" content="The whole desktop lives in ~/dotfiles. Arch Linux, Hyprland in Lua, Waybar, kitty, fish and Monokai Pro.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://ibi-bit.github.io/arch/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -19,13 +20,13 @@
 <header class="bar">
     <div class="bar-left">
         <nav class="ws" aria-label="Sections">
-            <a class="active" href="#top" aria-current="page"><span class="ws-num">1</span><span class="ws-name">dotfiles</span></a>
+            <a class="active" href="#top" aria-current="location"><span class="ws-num">1</span><span class="ws-name">dotfiles</span></a>
             <a href="#session"><span class="ws-num">2</span><span class="ws-name">session</span></a>
             <a href="#keys"><span class="ws-num">3</span><span class="ws-name">keybinds</span></a>
             <a href="#picker"><span class="ws-num">4</span><span class="ws-name">picker</span></a>
             <a href="#install"><span class="ws-num">5</span><span class="ws-name">install</span></a>
         </nav>
-        <span class="bar-title">leon@t14</span>
+        <span class="bar-title">ibi-bit@t14</span>
     </div>
     <div class="bar-right">
         <span class="bar-mod">Monokai Pro</span>
@@ -55,7 +56,7 @@
                 </div>
                 <div class="term">
 <pre class="prompt"><span class="box">┌───────────────────────────</span>
-<span class="box">│</span> <span class="user">leon</span> <span class="path">~/dotfiles</span> <span class="git">main</span>
+<span class="box">│</span> <span class="user">ibi-bit</span> <span class="path">~/dotfiles</span> <span class="git">main</span>
 <span class="box">└─</span><span class="char">❯</span> tree -L 1 --dirsfirst</pre>
 <pre class="tree"><span class="dim">.</span>
 <span class="branch">├──</span> <span class="dir">Code/</span>       <span class="note">VS Code settings</span>
@@ -71,14 +72,14 @@
 <span class="branch">├──</span> <span class="dir">waybar/</span>     <span class="note">the bar</span>
 <span class="branch">└──</span> <span class="dir">wlogout/</span>    <span class="note">power menu</span></pre>
 <pre class="prompt"><span class="box">┌───────────────────────────</span>
-<span class="box">│</span> <span class="user">leon</span> <span class="path">~/dotfiles</span> <span class="git">main</span>
+<span class="box">│</span> <span class="user">ibi-bit</span> <span class="path">~/dotfiles</span> <span class="git">main</span>
 <span class="box">└─</span><span class="char">❯</span> <span class="cursor" aria-hidden="true"></span></pre>
                 </div>
             </div>
 
             <div class="win" aria-label="system information">
                 <div class="fastfetch">
-                    <p class="ff-head"><span class="user">leon</span><span class="dim">@t14</span></p>
+                    <p class="ff-head"><span class="user">ibi-bit</span><span class="dim">@t14</span></p>
                     <p class="ff-rule" aria-hidden="true">──────────────</p>
                     <dl class="ff-list">
                         <div><dt>OS</dt><dd>Arch Linux x86_64</dd></div>
@@ -279,75 +280,55 @@
         <header class="sec-head">
             <span class="sec-num">04</span>
             <div>
-                <h2>Install</h2>
-                <p>The picker runs these five package methods for you. Here is each one by hand, then the two scripts that put the desktop itself on the machine.</p>
+                <h2>Install the dotfiles</h2>
+                <p>Two scripts, run in order. The user script links the config into your home directory; the root script installs the packages and writes the system files. The repo is expected at ~/dotfiles.</p>
             </div>
         </header>
 
-        <div class="methods">
-            <article class="method">
-                <h3><span class="method-dot official"></span>Official <span>pacman</span></h3>
-                <pre class="cmd"><span class="c-green">sudo</span> pacman -S --needed firefox</pre>
-                <p>Straight from the Arch repositories. The same command installs any package listed in packages/official.txt.</p>
+        <p class="fine-print">Arch is already installed. You need a normal user with sudo, and python3 for the wallpaper step: <code>sudo pacman -S --needed python</code>. The root script installs python with the rest of the packages, but the user script runs first.</p>
+
+        <div class="steps">
+            <article class="step">
+                <p class="step-label">01 / user</p>
+                <h3>Link the configs</h3>
+                <pre class="cmd"><span class="c-green">~/dotfiles/install.sh</span></pre>
+                <p>Run as your normal user. It writes only inside your home directory, so it does not need root. The links point at the repo, so later edits apply directly.</p>
+                <ul class="step-list">
+                    <li>Hyprland, Waybar, Rofi, SwayNC, wlogout, kitty, fish, Starship, GTK, Qt, Code and Vesktop are linked into <code>~/.config</code>.</li>
+                    <li>Generates the solid <code>#2D2A2E</code> wallpaper if it is missing.</li>
+                    <li>Marks the helper scripts executable and enables the two night light timers.</li>
+                </ul>
             </article>
 
-            <article class="method">
-                <h3><span class="method-dot aur"></span>AUR <span>paru or yay</span></h3>
-                <pre class="cmd"><span class="c-green">paru</span> -S --needed zen-browser-bin</pre>
-                <p>For AUR packages such as VS Code, Chrome, Overskride and zen-browser-bin. yay works the same way.</p>
-            </article>
-
-            <article class="method">
-                <h3><span class="method-dot flatpak"></span>Flatpak <span>Flathub</span></h3>
-                <pre class="cmd"><span class="c-green">flatpak</span> remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-<span class="c-green">flatpak</span> install --user flathub org.mozilla.firefox</pre>
-                <p>Per-user installs, so no root password. Add the remote once; the picker does it during bootstrap.</p>
-            </article>
-
-            <article class="method">
-                <h3><span class="method-dot appimage"></span>AppImage <span>no package</span></h3>
-                <pre class="cmd"><span class="c-green">mkdir</span> -p ~/Applications
-<span class="c-green">curl</span> -fL &lt;appimage-url&gt; -o ~/Applications/app.AppImage
-<span class="c-green">chmod</span> +x ~/Applications/app.AppImage</pre>
-                <p>Dropped in ~/Applications and made executable. AppImageLauncher adds the menu entry; fuse2 comes with the bootstrap.</p>
-            </article>
-
-            <article class="method wide">
-                <div class="method-main">
-                    <h3><span class="method-dot npm"></span>npm <span>OpenCode</span></h3>
-                    <pre class="cmd"><span class="c-green">npm</span> install -g --prefix ~/.local --no-fund --no-audit opencode-ai</pre>
-                </div>
-                <p>Global npm packages land in <code>~/.local/bin</code>, which fish already has on PATH. Needs nodejs and npm first: pick Node.js in the list, or <code>sudo pacman -S --needed nodejs npm</code>.</p>
+            <article class="step">
+                <p class="step-label">02 / root</p>
+                <h3>Install the system</h3>
+                <pre class="cmd"><span class="c-green">sudo</span> ~/dotfiles/system/install-system.sh</pre>
+                <p>Run after step one, as root. The script is written for this ThinkPad, so read it before using it on different hardware.</p>
+                <ul class="step-list">
+                    <li>Installs the 90 official packages and the 7 AUR packages, building paru first if it is missing.</li>
+                    <li>Writes TLP, udev, logind, NetworkManager, modprobe and Limine files, then rebuilds the initramfs for both kernels.</li>
+                    <li>Creates the Limine UEFI entry, enables TLP, NetworkManager, iwd, Bluetooth and fstrim, masks power-profiles-daemon and sets fish as the login shell.</li>
+                    <li>Configures fingerprint PAM when the sensor is supported. Password auth is never removed.</li>
+                </ul>
             </article>
         </div>
 
-        <p class="fine-print">On a fresh install the one command in the section above adds base-devel, git, curl, jq, unzip, fuse2, xdg-utils, desktop-file-utils, gum, flatpak and paru-bin. Steam from the official repositories still needs multilib enabled; the Flatpak method does not. With git installed, <code>git clone https://github.com/Ibi-bit/arch &amp;&amp; ./arch/i</code> runs the same script.</p>
-
-        <h3 class="subhead">The dotfiles</h3>
-
-        <div class="install">
-            <pre class="cmd"><span class="c-dim"># user configs, wallpaper, night light timers</span>
-<span class="c-green">~/dotfiles/install.sh</span>
-
-<span class="c-dim"># packages, TLP, udev, Limine, fingerprint PAM</span>
-<span class="c-green">sudo</span> ~/dotfiles/system/install-system.sh</pre>
-
-            <ul class="notes">
-                <li>The user script links every config into <code>~/.config</code>, writes the solid <code>#2D2A2E</code> wallpaper and enables the night light timers.</li>
-                <li>The root script installs packages, writes the system files, creates the Limine boot entry and configures fingerprint PAM. Password auth is never removed.</li>
-                <li>Enrol a fingerprint with <code>fprintd-enroll</code>. PAM is already set up for sudo and hyprlock.</li>
-                <li>Log in on TTY1. The fish login config starts Hyprland through uwsm; <code>uwsm stop</code> returns to the TTY.</li>
-                <li>Set the BIOS sleep state to Linux (S3) before the first boot with these settings.</li>
-            </ul>
-        </div>
+        <h3 class="subhead">First login</h3>
+        <ul class="notes">
+            <li>Set the BIOS sleep state to Linux (S3) and disable Secure Boot before booting these kernels.</li>
+            <li>Log in on TTY1. The fish login config starts Hyprland through uwsm when no display is running; <code>uwsm stop</code> returns to the TTY.</li>
+            <li>Enrol a fingerprint with <code>fprintd-enroll</code> after the root script runs. PAM is already set for sudo and hyprlock.</li>
+            <li>The app picker is optional and separate. Its one command is in <a href="#picker">the section above</a>.</li>
+        </ul>
     </section>
 </main>
 
 <footer class="footer">
     <p class="foot-prompt"><span class="box">└─</span><span class="char">❯</span> <span class="cursor" aria-hidden="true"></span></p>
     <div class="foot-meta">
-        <span>leon@t14 · Arch Linux · Hyprland · Monokai Pro</span>
-        <span><a href="https://github.com/Ibi-bit/arch">source</a> · 2026 · no JavaScript</span>
+        <span>ibi-bit@t14 · Arch Linux · Hyprland · Monokai Pro</span>
+        <span><a href="https://github.com/Ibi-bit/arch">source</a> · 2026 · no trackers</span>
     </div>
 </footer>
 </body>
