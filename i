@@ -28,7 +28,7 @@ Install methods:
   appimage         downloads to ~/Applications
 
 One-liner:
-  sudo pacman -Syu --noconfirm curl && curl -fsSL <URL> | bash
+  sudo pacman -Syu --noconfirm curl && curl -fsSL https://ibi-bit.github.io/arch/i | bash
 
 In the picker: x toggles, enter confirms, ctrl+a selects all.
 EOF
