@@ -108,6 +108,7 @@ yazi|Utilities|Yazi|Terminal file manager|official:yazi
 thunar|Utilities|Thunar|Lightweight file manager|official:thunar
 7zip|Utilities|7-Zip|Archive manager|official:7zip
 octopi|Utilities|Octopi|Qt GUI for pacman and AUR|aur:octopi
+waypaper|Utilities|Waypaper|GUI wallpaper picker|aur:waypaper
 gparted|Utilities|GParted|Partition editor|official:gparted
 timeshift|Utilities|Timeshift|System snapshots and restore|official:timeshift
 flatseal|Utilities|Flatseal|Flatpak permission manager|flatpak:com.github.tchx84.Flatseal
