@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>leon's Arch: Hyprland, Waybar and Monokai Pro</title>
+<meta name="description" content="Arch Linux on a ThinkPad T14 Gen 2. Hyprland written in Lua, a 32px Waybar, kitty, fish and one Monokai Pro palette. Keybinds, config and the arch-apps picker.">
+<meta name="theme-color" content="#221F22">
+<meta property="og:title" content="leon's Arch: Hyprland, Waybar and Monokai Pro">
+<meta property="og:description" content="The whole desktop lives in ~/dotfiles. Arch Linux, Hyprland in Lua, Waybar, kitty, fish and Monokai Pro.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://ibi-bit.github.io/arch/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+    <div class="bar-left">
+        <nav class="ws" aria-label="Sections">
+            <a class="active" href="#top" aria-current="page"><span class="ws-num">1</span><span class="ws-name">dotfiles</span></a>
+            <a href="#session"><span class="ws-num">2</span><span class="ws-name">session</span></a>
+            <a href="#keys"><span class="ws-num">3</span><span class="ws-name">keybinds</span></a>
+            <a href="#picker"><span class="ws-num">4</span><span class="ws-name">picker</span></a>
+            <a href="#install"><span class="ws-num">5</span><span class="ws-name">install</span></a>
+        </nav>
+        <span class="bar-title">leon@t14</span>
+    </div>
+    <div class="bar-right">
+        <span class="bar-mod">Monokai Pro</span>
+        <span class="bar-hint">SUPER + H</span>
+    </div>
+</header>
+
+<main id="main">
+    <section class="intro">
+        <p class="kicker">~/dotfiles</p>
+        <h1>The whole desktop lives in <span>~/dotfiles</span>.</h1>
+        <p class="lede">Arch Linux on a ThinkPad T14 Gen 2. Hyprland written in Lua, a 32px Waybar, kitty and fish, and one Monokai Pro palette from the bar to the lock screen. Keyboard first, no title bars.</p>
+        <div class="cta">
+            <a class="btn primary" href="#picker">Install the app picker</a>
+            <a class="btn" href="#keys">Read the keybinds</a>
+        </div>
+    </section>
+
+    <figure class="desktop-figure">
+        <div class="desktop">
+            <div class="win active" aria-label="kitty terminal showing the dotfiles tree">
+                <div class="tabbar">
+                    <span class="tab active">1: fish</span>
+                    <span class="tab">2: nvim</span>
+                    <span class="tab-gap"></span>
+                    <span class="tab-title">~/dotfiles</span>
+                </div>
+                <div class="term">
+<pre class="prompt"><span class="box">┌───────────────────────────</span>
+<span class="box">│</span> <span class="user">leon</span> <span class="path">~/dotfiles</span> <span class="git">main</span>
+<span class="box">└─</span><span class="char">❯</span> tree -L 1 --dirsfirst</pre>
+<pre class="tree"><span class="dim">.</span>
+<span class="branch">├──</span> <span class="dir">Code/</span>       <span class="note">VS Code settings</span>
+<span class="branch">├──</span> <span class="dir">fish/</span>       <span class="note">shell and starship</span>
+<span class="branch">├──</span> <span class="dir">hypr/</span>       <span class="note">Hyprland in Lua</span>
+<span class="branch">├──</span> <span class="dir">installer/</span>  <span class="note">arch-apps</span>
+<span class="branch">├──</span> <span class="dir">kitty/</span>      <span class="note">terminal</span>
+<span class="branch">├──</span> <span class="dir">packages/</span>   <span class="note">90 pacman + 7 AUR</span>
+<span class="branch">├──</span> <span class="dir">rofi/</span>       <span class="note">launcher</span>
+<span class="branch">├──</span> <span class="dir">scripts/</span>    <span class="note">28 helpers</span>
+<span class="branch">├──</span> <span class="dir">swaync/</span>     <span class="note">notifications</span>
+<span class="branch">├──</span> <span class="dir">system/</span>     <span class="note">TLP, udev, Limine</span>
+<span class="branch">├──</span> <span class="dir">waybar/</span>     <span class="note">the bar</span>
+<span class="branch">└──</span> <span class="dir">wlogout/</span>    <span class="note">power menu</span></pre>
+<pre class="prompt"><span class="box">┌───────────────────────────</span>
+<span class="box">│</span> <span class="user">leon</span> <span class="path">~/dotfiles</span> <span class="git">main</span>
+<span class="box">└─</span><span class="char">❯</span> <span class="cursor" aria-hidden="true"></span></pre>
+                </div>
+            </div>
+
+            <div class="win" aria-label="system information">
+                <div class="fastfetch">
+                    <p class="ff-head"><span class="user">leon</span><span class="dim">@t14</span></p>
+                    <p class="ff-rule" aria-hidden="true">──────────────</p>
+                    <dl class="ff-list">
+                        <div><dt>OS</dt><dd>Arch Linux x86_64</dd></div>
+                        <div><dt>Kernel</dt><dd>7.3.4-arch1-2</dd></div>
+                        <div><dt>WM</dt><dd>Hyprland 0.57.2</dd></div>
+                        <div><dt>Bar</dt><dd>Waybar 32px</dd></div>
+                        <div><dt>Shell</dt><dd>fish 4.9.3</dd></div>
+                        <div><dt>Terminal</dt><dd>kitty 0.50.0</dd></div>
+                        <div><dt>Font</dt><dd>JetBrainsMono 11.5</dd></div>
+                        <div><dt>CPU</dt><dd>i5-1135G7, 8 threads</dd></div>
+                        <div><dt>GPU</dt><dd>Intel Iris Xe</dd></div>
+                        <div><dt>Memory</dt><dd>8 GiB</dd></div>
+                        <div><dt>Editor</dt><dd>VS Code</dd></div>
+                        <div><dt>Browser</dt><dd>Firefox</dd></div>
+                        <div><dt>Packages</dt><dd>97, 7 from the AUR</dd></div>
+                        <div><dt>Theme</dt><dd class="accent">Monokai Pro</dd></div>
+                    </dl>
+                </div>
+            </div>
+        </div>
+        <figcaption>Hyprland 0.57.2, dwindle. 4px inner gaps, 8px outer, 2px borders, 8px rounding. The terminal is the active window.</figcaption>
+    </figure>
+
+    <section class="section" id="session">
+        <header class="sec-head">
+            <span class="sec-num">01</span>
+            <div>
+                <h2>The session</h2>
+                <p>Stock Arch packages with plain config files. Six parts, one palette, no compositor patches.</p>
+            </div>
+        </header>
+
+        <div class="cards">
+            <article class="card">
+                <p class="card-path">hypr/</p>
+                <h3>Hyprland, in Lua</h3>
+                <p>Variables, keybinds, rules, startup and animations are separate modules loaded by hyprland.lua. Dwindle layout, blur and shadows, and a battery mode that drops the effects.</p>
+                <ul class="tags"><li>0.57.2</li><li>dwindle</li><li>uwsm</li></ul>
+            </article>
+
+            <article class="card">
+                <p class="card-path">waybar/ rofi/ swaync/ wlogout/</p>
+                <h3>Four themed surfaces</h3>
+                <p>A 32px Waybar with workspaces, MPRIS and the laptop sensors. Rofi for apps, SwayNC for notifications, wlogout for power. All on the same ten colours.</p>
+                <ul class="tags"><li>32px</li><li>no mouse</li><li>monokai</li></ul>
+            </article>
+
+            <article class="card">
+                <p class="card-path">kitty/ fish/ starship.toml</p>
+                <h3>Terminal and shell</h3>
+                <p>JetBrainsMono Nerd Font at 11.5, 0.97 opacity and 20,000 lines of scrollback. Fish with the box prompt, zoxide, eza, fzf and the same palette.</p>
+                <ul class="tags"><li>kitty 0.50</li><li>fish 4.9</li><li>starship</li></ul>
+            </article>
+
+            <article class="card">
+                <p class="card-path">scripts/</p>
+                <h3>28 small helpers</h3>
+                <p>Screenshots, night light, clipboard, wallpaper, game mode, volume, brightness and a keybind cheat sheet. They are wired to keybinds, Waybar and udev.</p>
+                <ul class="tags"><li>bash</li><li>rofi</li><li>hyprctl</li></ul>
+            </article>
+
+            <article class="card">
+                <p class="card-path">gtk/ qt/ Code/</p>
+                <h3>Monokai outside the terminal</h3>
+                <p>GTK, Qt, Chrome and VS Code use the same Wayland flags and dark colours, so the palette does not stop at the terminal.</p>
+                <ul class="tags"><li>GTK</li><li>Qt</li><li>Wayland</li></ul>
+            </article>
+
+            <article class="card">
+                <p class="card-path">system/ packages/</p>
+                <h3>The machine underneath</h3>
+                <p>TLP is the only power manager. AC and battery udev rules swap the profile. Limine, logind, Polkit and fingerprint PAM live here too. 90 official packages, 7 AUR.</p>
+                <ul class="tags"><li>TLP</li><li>udev</li><li>Limine</li></ul>
+            </article>
+        </div>
+
+        <figure class="palette">
+            <ol>
+                <li><span class="chip" style="--c:#2D2A2E"></span><b>background</b><code>#2D2A2E</code></li>
+                <li><span class="chip" style="--c:#403E41"></span><b>surface</b><code>#403E41</code></li>
+                <li><span class="chip" style="--c:#FCFCFA"></span><b>foreground</b><code>#FCFCFA</code></li>
+                <li><span class="chip" style="--c:#FFD866"></span><b>yellow</b><code>#FFD866</code></li>
+                <li><span class="chip" style="--c:#FC9867"></span><b>orange</b><code>#FC9867</code></li>
+                <li><span class="chip" style="--c:#FF6188"></span><b>pink</b><code>#FF6188</code></li>
+                <li><span class="chip" style="--c:#A9DC76"></span><b>green</b><code>#A9DC76</code></li>
+                <li><span class="chip" style="--c:#78DCE8"></span><b>cyan</b><code>#78DCE8</code></li>
+                <li><span class="chip" style="--c:#AB9DF2"></span><b>purple</b><code>#AB9DF2</code></li>
+                <li><span class="chip" style="--c:#727072"></span><b>comment</b><code>#727072</code></li>
+            </ol>
+            <figcaption>Monokai Pro. The same ten values in kitty, Waybar, Rofi, SwayNC, wlogout, hyprlock and Fish.</figcaption>
+        </figure>
+    </section>
+
+    <section class="section" id="keys">
+        <header class="sec-head">
+            <span class="sec-num">02</span>
+            <div>
+                <h2>Nothing needs a mouse</h2>
+                <p><kbd>SUPER</kbd> is the main modifier. <kbd>SUPER + H</kbd> opens the full cheat sheet from scripts/keyhints.sh; this is the short version.</p>
+            </div>
+        </header>
+
+        <div class="keys">
+            <article class="keys-panel">
+                <h3>launch</h3>
+                <div class="key-row"><span class="k">SUPER + Return</span><span class="d">kitty</span></div>
+                <div class="key-row"><span class="k">SUPER + SHIFT + Return</span><span class="d">dropdown terminal</span></div>
+                <div class="key-row"><span class="k">SUPER + D</span><span class="d">rofi drun</span></div>
+                <div class="key-row"><span class="k">SUPER + E</span><span class="d">Thunar</span></div>
+                <div class="key-row"><span class="k">SUPER + W</span><span class="d">Firefox</span></div>
+                <div class="key-row"><span class="k">SUPER + SHIFT + B</span><span class="d">Overskride</span></div>
+                <div class="key-row"><span class="k">SUPER + S</span><span class="d">web search</span></div>
+                <div class="key-row"><span class="k">SUPER + ALT + E</span><span class="d">emoji menu</span></div>
+            </article>
+
+            <article class="keys-panel">
+                <h3>windows</h3>
+                <div class="key-row"><span class="k">SUPER + Q</span><span class="d">close window</span></div>
+                <div class="key-row"><span class="k">SUPER + F</span><span class="d">fullscreen</span></div>
+                <div class="key-row"><span class="k">SUPER + Space</span><span class="d">toggle floating</span></div>
+                <div class="key-row"><span class="k">SUPER + Tab</span><span class="d">next workspace</span></div>
+                <div class="key-row"><span class="k">SUPER + 1..0</span><span class="d">workspace</span></div>
+                <div class="key-row"><span class="k">SUPER + SHIFT + 1..0</span><span class="d">move window</span></div>
+                <div class="key-row"><span class="k">SUPER + U</span><span class="d">special workspace</span></div>
+                <div class="key-row"><span class="k">SUPER + G</span><span class="d">toggle window group</span></div>
+            </article>
+
+            <article class="keys-panel">
+                <h3>system</h3>
+                <div class="key-row"><span class="k">SUPER + L</span><span class="d">lock screen</span></div>
+                <div class="key-row"><span class="k">SUPER + Escape</span><span class="d">logout menu</span></div>
+                <div class="key-row"><span class="k">SUPER + N</span><span class="d">night light</span></div>
+                <div class="key-row"><span class="k">SUPER + SHIFT + G</span><span class="d">game mode</span></div>
+                <div class="key-row"><span class="k">SUPER + ALT + W</span><span class="d">wallpaper picker</span></div>
+                <div class="key-row"><span class="k">SUPER + ALT + R</span><span class="d">reload Waybar</span></div>
+                <div class="key-row"><span class="k">SUPER + SHIFT + N</span><span class="d">notification panel</span></div>
+                <div class="key-row"><span class="k">Print</span><span class="d">screenshot full</span></div>
+                <div class="key-row"><span class="k">SUPER + SHIFT + S</span><span class="d">screenshot region</span></div>
+            </article>
+        </div>
+    </section>
+
+    <section class="section" id="picker">
+        <header class="sec-head">
+            <span class="sec-num">03</span>
+            <div>
+                <h2>The app picker</h2>
+                <p>arch-apps is the public half of this setup: a grouped, keyboard-first installer for a fresh Arch machine. 65 apps in nine groups, installed from the official repositories, the AUR, Flathub, npm or an AppImage.</p>
+            </div>
+        </header>
+
+        <div class="split">
+            <div>
+                <p class="body-copy">One command on a clean install, then pick what you actually want. gum handles the list: <b>x</b> toggles, <b>enter</b> confirms, <b>ctrl+a</b> selects all. Apps already installed for the chosen method are skipped.</p>
+
+                <pre class="cmd"><span class="c-green">sudo</span> pacman -Syu --noconfirm curl \
+    &amp;&amp; <span class="c-green">curl</span> -fsSL \
+    <span class="c-cyan">https://ibi-bit.github.io/arch/i</span> | bash</pre>
+                <p class="req">Arch x86_64, a normal user with sudo, and a network connection.</p>
+
+                <p class="flags"><span>--list</span><span>--dry-run</span><span>--catalog FILE</span><span>--yes</span></p>
+                <p class="flag-note"><code>--list</code> prints the catalog, <code>--dry-run</code> prints the commands, <code>--catalog</code> reads a TSV, <code>--yes</code> skips the final prompt.</p>
+
+                <ul class="chips">
+                    <li>Browsers 4</li><li>Communication 7</li><li>Development 12</li><li>Media 9</li><li>Office 6</li><li>Utilities 12</li><li>Gaming 6</li><li>Network 5</li><li>Virtualization 4</li>
+                </ul>
+            </div>
+
+            <div class="win picker-win" aria-label="arch-apps catalog excerpt">
+                <div class="tabbar">
+                    <span class="tab active">arch-apps</span>
+                    <span class="tab-gap"></span>
+                    <span class="tab-title">--list</span>
+                </div>
+                <pre class="listing"><span class="prompt-line"><span class="char">❯</span> ./i --list</span>
+<span class="cat">Browsers</span>
+  Firefox            Private web browser
+  Zen Browser        Vertical tabs
+<span class="cat">Communication</span>
+  Vesktop            Discord with Vencord
+  Signal             Private messenger
+<span class="cat">Development</span>
+  VS Code            Editor and debugger
+  OpenCode           Terminal coding agent
+<span class="cat">Media</span>
+  mpv                Video player
+  Spotify            Music streaming
+<span class="cat">Utilities</span>
+  btop               Resource monitor
+  CLI power tools    rg, fd, fzf, bat, eza
+<span class="dim">…</span>
+<span class="note">65 apps in 9 groups</span></pre>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="install">
+        <header class="sec-head">
+            <span class="sec-num">04</span>
+            <div>
+                <h2>Install</h2>
+                <p>The picker runs these five package methods for you. Here is each one by hand, then the two scripts that put the desktop itself on the machine.</p>
+            </div>
+        </header>
+
+        <div class="methods">
+            <article class="method">
+                <h3><span class="method-dot official"></span>Official <span>pacman</span></h3>
+                <pre class="cmd"><span class="c-green">sudo</span> pacman -S --needed firefox</pre>
+                <p>Straight from the Arch repositories. The same command installs any package listed in packages/official.txt.</p>
+            </article>
+
+            <article class="method">
+                <h3><span class="method-dot aur"></span>AUR <span>paru or yay</span></h3>
+                <pre class="cmd"><span class="c-green">paru</span> -S --needed zen-browser-bin</pre>
+                <p>For AUR packages such as VS Code, Chrome, Overskride and zen-browser-bin. yay works the same way.</p>
+            </article>
+
+            <article class="method">
+                <h3><span class="method-dot flatpak"></span>Flatpak <span>Flathub</span></h3>
+                <pre class="cmd"><span class="c-green">flatpak</span> remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+<span class="c-green">flatpak</span> install --user flathub org.mozilla.firefox</pre>
+                <p>Per-user installs, so no root password. Add the remote once; the picker does it during bootstrap.</p>
+            </article>
+
+            <article class="method">
+                <h3><span class="method-dot appimage"></span>AppImage <span>no package</span></h3>
+                <pre class="cmd"><span class="c-green">mkdir</span> -p ~/Applications
+<span class="c-green">curl</span> -fL &lt;appimage-url&gt; -o ~/Applications/app.AppImage
+<span class="c-green">chmod</span> +x ~/Applications/app.AppImage</pre>
+                <p>Dropped in ~/Applications and made executable. AppImageLauncher adds the menu entry; fuse2 comes with the bootstrap.</p>
+            </article>
+
+            <article class="method wide">
+                <div class="method-main">
+                    <h3><span class="method-dot npm"></span>npm <span>OpenCode</span></h3>
+                    <pre class="cmd"><span class="c-green">npm</span> install -g --prefix ~/.local --no-fund --no-audit opencode-ai</pre>
+                </div>
+                <p>Global npm packages land in <code>~/.local/bin</code>, which fish already has on PATH. Needs nodejs and npm first: pick Node.js in the list, or <code>sudo pacman -S --needed nodejs npm</code>.</p>
+            </article>
+        </div>
+
+        <p class="fine-print">On a fresh install the one command in the section above adds base-devel, git, curl, jq, unzip, fuse2, xdg-utils, desktop-file-utils, gum, flatpak and paru-bin. Steam from the official repositories still needs multilib enabled; the Flatpak method does not. With git installed, <code>git clone https://github.com/Ibi-bit/arch &amp;&amp; ./arch/i</code> runs the same script.</p>
+
+        <h3 class="subhead">The dotfiles</h3>
+
+        <div class="install">
+            <pre class="cmd"><span class="c-dim"># user configs, wallpaper, night light timers</span>
+<span class="c-green">~/dotfiles/install.sh</span>
+
+<span class="c-dim"># packages, TLP, udev, Limine, fingerprint PAM</span>
+<span class="c-green">sudo</span> ~/dotfiles/system/install-system.sh</pre>
+
+            <ul class="notes">
+                <li>The user script links every config into <code>~/.config</code>, writes the solid <code>#2D2A2E</code> wallpaper and enables the night light timers.</li>
+                <li>The root script installs packages, writes the system files, creates the Limine boot entry and configures fingerprint PAM. Password auth is never removed.</li>
+                <li>Enrol a fingerprint with <code>fprintd-enroll</code>. PAM is already set up for sudo and hyprlock.</li>
+                <li>Log in on TTY1. The fish login config starts Hyprland through uwsm; <code>uwsm stop</code> returns to the TTY.</li>
+                <li>Set the BIOS sleep state to Linux (S3) before the first boot with these settings.</li>
+            </ul>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <p class="foot-prompt"><span class="box">└─</span><span class="char">❯</span> <span class="cursor" aria-hidden="true"></span></p>
+    <div class="foot-meta">
+        <span>leon@t14 · Arch Linux · Hyprland · Monokai Pro</span>
+        <span><a href="https://github.com/Ibi-bit/arch">source</a> · 2026 · no JavaScript</span>
+    </div>
+</footer>
+</body>
+</html>
